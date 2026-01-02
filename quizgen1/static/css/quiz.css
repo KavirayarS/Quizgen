@@ -1,0 +1,212 @@
+/* =======================
+   Fonts & Global
+======================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto+Mono&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 850px;
+    margin: 50px auto;
+    background: #161b22;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6);
+}
+
+h1, h2 {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #58a6ff;
+}
+
+a {
+    text-decoration: none;
+    color: #58a6ff;
+    transition: 0.3s;
+}
+a:hover {
+    color: #79c0ff;
+}
+
+/* =======================
+   Buttons
+======================= */
+button, .btn {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #58a6ff, #1f6feb);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+button:hover, .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(88, 166, 255, 0.4);
+}
+
+/* =======================
+   Forms
+======================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input[type="text"], 
+input[type="password"], 
+input[type="number"], 
+select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #30363d;
+    background: #0d1117;
+    color: #e6edf3;
+    font-size: 15px;
+    transition: border 0.3s;
+    font-family: 'Roboto Mono', monospace;
+}
+
+input:focus, select:focus {
+    border-color: #58a6ff;
+    outline: none;
+}
+
+/* =======================
+   Dashboard Menu
+======================= */
+ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+ul li {
+    margin: 14px 0;
+}
+ul li a {
+    display: block;
+    background: #21262d;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #c9d1d9;
+    transition: background 0.3s, transform 0.2s;
+}
+ul li a:hover {
+    background: #30363d;
+    transform: scale(1.02);
+}
+
+/* =======================
+   Quiz Question
+======================= */
+.quiz-question {
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: #f0f6fc;
+}
+.options label {
+    display: block;
+    padding: 12px;
+    background: #21262d;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #30363d;
+    cursor: pointer;
+    transition: background 0.2s, border 0.2s, transform 0.2s;
+}
+.options input {
+    margin-right: 10px;
+}
+.options label:hover {
+    background: #1f6feb33;
+    border-color: #58a6ff;
+    transform: scale(1.01);
+}
+
+/* =======================
+   Tables
+======================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+table th, table td {
+    padding: 14px;
+    text-align: center;
+}
+table th {
+    background: #1f6feb;
+    color: white;
+}
+table tr:nth-child(even) {
+    background: #161b22;
+}
+table tr:nth-child(odd) {
+    background: #0d1117;
+}
+table tr:hover {
+    background: #21262d;
+}
+
+/* =======================
+   Results
+======================= */
+.result-box {
+    text-align: center;
+    padding: 20px;
+    background: #1a472a;
+    border: 1px solid #238636;
+    border-radius: 12px;
+    color: #3fb950;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* =======================
+   Header
+======================= */
+.header {
+    background: #007BFF;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header .logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.header .user-email {
+    margin-right: 15px;
+    font-size: 14px;
+}
+
+.header .btn-logout {
+    background: #ff4d4d;
+    padding: 8px 15px;
+    border-radius: 6px;
+}
+.header .btn-logout:hover {
+    background: #cc0000;
+}

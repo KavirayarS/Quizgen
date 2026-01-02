@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto animate-fade-in">
+    <!-- Welcome Section -->
+    <div class="bg-white rounded-2xl p-8 mb-8 card-shadow">
+        <h1 class="text-4xl font-bold mb-4 text-dark-gray">
+            Welcome back, {{ request.user.name }}!
+        </h1>
+        <p class="text-medium-gray text-lg">Ready to challenge your knowledge? Choose an option below to get started.</p>
+    </div>
+
+    <!-- Action Cards -->
+    <div class="grid md:grid-cols-2 gap-8">
+        <!-- Take Quiz Card -->
+        <div class="bg-white rounded-2xl p-8 card-shadow card-shadow-hover group">
+            <div class="text-center">
+                <div class="w-20 h-20 bg-gradient-to-br from-primary-blue to-accent-blue rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold mb-4 text-dark-gray">Take a Quiz</h2>
+                <p class="text-medium-gray mb-6">Test your knowledge across various categories and challenge yourself.</p>
+                <a href="{% url 'take_quiz' %}" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold inline-block">
+                    Start Quiz
+                </a>
+            </div>
+        </div>
+
+        <!-- Quiz History Card -->
+        <div class="bg-white rounded-2xl p-8 card-shadow card-shadow-hover group">
+            <div class="text-center">
+                <div class="w-20 h-20 bg-gradient-to-br from-success-green to-accent-blue rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold mb-4 text-dark-gray">Quiz History</h2>
+                <p class="text-medium-gray mb-6">Review your past performance and track your learning progress.</p>
+                <a href="{% url 'quiz_history' %}" class="btn-success text-white px-8 py-3 rounded-lg font-semibold inline-block">
+                    View History
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="bg-white rounded-2xl p-8 mt-8 card-shadow">
+        <h3 class="text-xl font-bold mb-6 text-center text-dark-gray">Why Choose QuizGen?</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            <div class="p-4">
+                <div class="text-4xl font-bold text-primary-blue mb-2">∞</div>
+                <div class="text-medium-gray font-medium">Unlimited Quizzes</div>
+                <div class="text-sm text-medium-gray mt-1">Access endless learning opportunities</div>
+            </div>
+            <div class="p-4">
+                <div class="text-4xl font-bold text-success-green mb-2">AI</div>
+                <div class="text-medium-gray font-medium">Smart Questions</div>
+                <div class="text-sm text-medium-gray mt-1">Powered by advanced AI technology</div>
+            </div>
+            <div class="p-4">
+                <div class="text-4xl font-bold text-accent-blue mb-2">24/7</div>
+                <div class="text-medium-gray font-medium">Always Available</div>
+                <div class="text-sm text-medium-gray mt-1">Learn anytime, anywhere</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Chatbot Button -->
+<div id="chatbot-btn" class="fixed bottom-6 right-6 z-50">
+  <button onclick="toggleChat()" 
+          class="bg-primary-blue hover:bg-blue-700 text-white 
+                 rounded-full w-14 h-14 flex items-center justify-center 
+                 shadow-lg transition">
+    🤖
+  </button>
+</div>
+
+<!-- Chatbot Window -->
+<div id="chatbot-window" 
+     class="hidden fixed bottom-20 right-6 w-80 h-96 bg-white 
+            text-dark-gray rounded-xl shadow-lg flex flex-col z-50 border border-gray-200">
+  
+  <!-- Header -->
+  <div class="p-3 bg-primary-blue text-white rounded-t-xl flex justify-between items-center">
+    <span class="font-bold">QuizGen Chatbot</span>
+    <button onclick="toggleChat()" class="hover:text-gray-200 text-white">✕</button>
+  </div>
+  
+  <!-- Messages -->
+  <div id="chat-messages" class="flex-1 overflow-y-auto p-3 space-y-2 text-sm bg-light-gray"></div>
+  
+  <!-- Input -->
+  <div class="p-3 bg-white border-t border-gray-200 flex">
+    <input id="chat-input" type="text" placeholder="Ask me anything..."
+           class="flex-1 p-2 rounded-l border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-blue">
+    <button onclick="sendMessage()" 
+            class="bg-primary-blue px-4 rounded-r text-white hover:bg-blue-700">➤</button>
+  </div>
+</div>
+
+
+<script>
+  function toggleChat() {
+    document.getElementById("chatbot-window").classList.toggle("hidden");
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById("chat-input");
+    const message = input.value.trim();
+    if (!message) return;
+
+    const chatBox = document.getElementById("chat-messages");
+
+    // ✅ User bubble
+    chatBox.innerHTML += `
+      <div class="flex justify-end">
+        <div class="bg-primary-blue text-white px-3 py-2 rounded-lg max-w-[75%]">
+          ${message}
+        </div>
+      </div>
+    `;
+
+    input.value = "";
+
+    // ✅ Loading indicator
+    const loadingId = "loading-" + Date.now();
+    chatBox.innerHTML += `
+      <div id="${loadingId}" class="flex justify-start">
+        <div class="bg-gray-200 text-gray-700 px-3 py-2 rounded-lg italic">
+          •••
+        </div>
+      </div>
+    `;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    try {
+      const response = await fetch("{% url 'chatbot_api' %}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": getCookie("csrftoken")
+        },
+        body: JSON.stringify({ query: message })
+      });
+
+      const data = await response.json();
+      document.getElementById(loadingId).remove();
+
+      // ✅ Bot bubble
+      chatBox.innerHTML += `
+        <div class="flex justify-start">
+          <div class="bg-gray-100 text-gray-800 px-3 py-2 rounded-lg max-w-[75%]">
+            ${data.reply}
+          </div>
+        </div>
+      `;
+    } catch (err) {
+      document.getElementById(loadingId).remove();
+      chatBox.innerHTML += `
+        <div class="flex justify-start">
+          <div class="bg-red-100 text-red-600 px-3 py-2 rounded-lg max-w-[75%]">
+            <b>Error:</b> ${err}
+          </div>
+        </div>
+      `;
+    }
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  // CSRF helper
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== "") {
+      const cookies = document.cookie.split(";");
+      for (let cookie of cookies) {
+        cookie = cookie.trim();
+        if (cookie.startsWith(name + "=")) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+</script>
+
+
+{% endblock %}

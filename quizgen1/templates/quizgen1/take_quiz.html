@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto animate-fade-in">
+    <div class="bg-white rounded-2xl p-8 card-shadow">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-dark-gray mb-2">Configure Your Quiz</h2>
+            <p class="text-medium-gray">Customize your learning experience</p>
+        </div>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label for="category" class="block text-dark-gray font-semibold mb-2">Category</label>
+                    <select name="category" id="category" required class="w-full p-3 bg-white border-2 border-gray-200 rounded-lg text-dark-gray focus:border-primary-blue focus:outline-none transition-all duration-300">
+                        <option value=""> Select Category </option>
+                        <option value="Science">🧪 Science</option>
+                        <option value="Math">📊 Mathematics</option>
+                        <option value="History">📚 History</option>
+                        <option value="Technology">💻 Technology</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="subcategory" class="block text-dark-gray font-semibold mb-2">Subcategory</label>
+                    <select name="subcategory" id="subcategory" required class="w-full p-3 bg-white border-2 border-gray-200 rounded-lg text-dark-gray focus:border-primary-blue focus:outline-none transition-all duration-300">
+                        <option value=""> Select Subcategory </option>
+                        <option value="Physics">⚛️ Physics</option>
+                        <option value="Chemistry">🧬 Chemistry</option>
+                        <option value="Biology">🌱 Biology</option>
+                        <option value="Algebra">🔢 Algebra</option>
+                        <option value="Geometry">📐 Geometry</option>
+                        <option value="Probability">🎲 Probability</option>
+                        <option value="Indian-history">🇮🇳 Indian History</option>
+                        <option value="AI">🤖 Artificial Intelligence</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label for="num_questions" class="block text-dark-gray font-semibold mb-2">Number of Questions</label>
+                <div class="relative">
+                    <input type="number" name="num_questions" id="num_questions" min="1" max="20" required 
+                           class="w-full p-3 bg-white border-2 border-gray-200 rounded-lg text-dark-gray focus:border-primary-blue focus:outline-none transition-all duration-300"
+                           placeholder="Enter number (1-20)">
+                    <div class="absolute right-3 top-3 text-medium-gray">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path>
+                        </svg>
+                    </div>
+                </div>
+                <p class="text-medium-gray text-sm mt-1">Recommended: 5-10 questions for optimal learning</p>
+            </div>
+
+            <button type="submit" class="btn-primary w-full text-white py-4 rounded-lg font-bold text-lg">
+                🚀 Generate Quiz
+            </button>
+        </form>
+
+        <!-- Quiz Tips -->
+        <div class="mt-8 p-6 bg-gray-50 rounded-lg border border-gray-200">
+            <h3 class="text-lg font-semibold text-success-green mb-3">💡 Quiz Tips</h3>
+            <ul class="text-medium-gray space-y-2 text-sm">
+                <li>• Choose topics you're passionate about for better engagement</li>
+                <li>• Start with 5-7 questions if you're new to the subject</li>
+                <li>• Take your time - there's no rush to complete the quiz</li>
+                <li>• Review your results to identify areas for improvement</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+    select option {
+        background: white;
+        color: #334155;
+    }
+    
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    
+    input[type="number"] {
+        -moz-appearance: textfield;
+    }
+</style>
+{% endblock %}

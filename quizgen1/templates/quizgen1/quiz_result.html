@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto animate-fade-in">
+    <div class="bg-white rounded-2xl p-8 card-shadow text-center">
+        <!-- Success Animation -->
+        <div class="mb-8">
+            <div class="w-24 h-24 bg-gradient-to-br from-success-green to-accent-blue rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h2 class="text-4xl font-bold text-dark-gray mb-2">Quiz Complete!</h2>
+            <p class="text-medium-gray text-lg">Great job on finishing the quiz</p>
+        </div>
+
+        <!-- Score Display -->
+        <div class="mb-8">
+            <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <h3 class="text-xl font-semibold text-dark-gray mb-4">Your Score</h3>
+                <div class="text-6xl font-bold mb-2">
+                    <span class="text-primary-blue">{{ score }}</span>
+                    <span class="text-medium-gray">/</span>
+                    <span class="text-dark-gray">{{ total }}</span>
+                </div>
+                <div class="text-2xl font-semibold mb-4">
+                    {% widthratio score total 100 as percentage %}
+                    <span class="{% if percentage >= 80 %}text-success-green{% elif percentage >= 60 %}text-warning-orange{% else %}text-error-red{% endif %}">
+                        {{ percentage }}%
+                    </span>
+                </div>
+                
+                <!-- Performance Message -->
+                <div class="text-medium-gray">
+                    {% widthratio score total 100 as percentage %}
+                    {% if percentage >= 90 %}
+                        🏆 Outstanding! You're a true expert!
+                    {% elif percentage >= 80 %}
+                        🌟 Excellent work! You really know your stuff!
+                    {% elif percentage >= 70 %}
+                        👍 Good job! You're on the right track!
+                    {% elif percentage >= 60 %}
+                        📚 Not bad! A little more study and you'll ace it!
+                    {% else %}
+                        💪 Keep learning! Every expert was once a beginner!
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="space-y-4">
+            <a href="{% url 'take_quiz' %}" class="btn-primary w-full text-white py-3 rounded-lg font-semibold inline-block">
+                🚀 Take Another Quiz
+            </a>
+            <a href="{% url 'quiz_history' %}" class="btn-success w-full text-white py-3 rounded-lg font-semibold inline-block">
+                📊 View Quiz History
+            </a>
+            <a href="{% url 'dashboard' %}" class="btn-secondary w-full text-dark-gray py-3 rounded-lg font-semibold inline-block">
+                🏠 Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Achievement Badges -->
+    <div class="mt-8 grid grid-cols-3 gap-4">
+        {% widthratio score total 100 as percentage %}
+        <div class="bg-white rounded-lg p-4 text-center card-shadow {% if percentage >= 100 %}border-2 border-success-green{% endif %}">
+            <div class="text-2xl mb-2">🎯</div>
+            <div class="text-xs text-medium-gray font-medium">Perfect Score</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 text-center card-shadow {% if percentage >= 80 %}border-2 border-primary-blue{% endif %}">
+            <div class="text-2xl mb-2">⭐</div>
+            <div class="text-xs text-medium-gray font-medium">High Achiever</div>
+        </div>
+        <div class="bg-white rounded-lg p-4 text-center card-shadow {% if total >= 10 %}border-2 border-purple-500{% endif %}">
+            <div class="text-2xl mb-2">🏃</div>
+            <div class="text-xs text-medium-gray font-medium">Quiz Marathon</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

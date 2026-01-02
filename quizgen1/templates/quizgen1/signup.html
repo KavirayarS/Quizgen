@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto animate-fade-in">
+    <div class="bg-white rounded-2xl p-8 card-shadow">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-dark-gray mb-2">Join QuizGen</h2>
+            <p class="text-medium-gray">Create your account and start learning</p>
+        </div>
+
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="space-y-4">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="btn-success w-full text-white py-3 rounded-lg font-semibold">
+                Create Account
+            </button>
+        </form>
+
+        <div class="mt-6 text-center">
+            <p class="text-medium-gray">
+                Already have an account? 
+                <a href="{% url 'login' %}" class="text-success-green hover:text-primary-blue transition-colors duration-300 font-semibold">
+                    Sign in
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom form styling */
+    form p {
+        margin-bottom: 1rem;
+    }
+    
+    form label {
+        display: block;
+        color: #334155;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+    
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="password"] {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background: white;
+        border: 2px solid #e2e8f0;
+        border-radius: 0.5rem;
+        color: #334155;
+        transition: all 0.3s ease;
+    }
+    
+    form input[type="text"]:focus,
+    form input[type="email"]:focus,
+    form input[type="password"]:focus {
+        outline: none;
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+    
+    .errorlist {
+        color: #ef4444;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        list-style: none;
+        padding: 0;
+    }
+</style>
+{% endblock %}

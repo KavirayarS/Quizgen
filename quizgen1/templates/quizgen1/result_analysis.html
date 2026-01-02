@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto animate-fade-in">
+
+    <!-- Header -->
+    <div class="bg-white rounded-2xl p-8 mb-8 card-shadow text-center">
+        <h2 class="text-3xl font-bold text-dark-gray mb-2">Result Analysis</h2>
+        <p class="text-medium-gray">Quiz on {{ attempt.category }} → {{ attempt.subcategory }}</p>
+        <p class="text-medium-gray">Score: 
+            <span class="font-bold text-success-green">{{ attempt.score }}/{{ attempt.num_questions }}</span>
+        </p>
+    </div>
+
+    <!-- Questions Review -->
+    <div class="space-y-6">
+        {% for q in questions %}
+        <div class="bg-white rounded-xl p-6 card-shadow">
+            <h3 class="text-lg font-semibold text-dark-gray mb-4">
+                Q{{ forloop.counter }}. {{ q.question }}
+            </h3>
+
+            <ul class="space-y-3">
+                {% for option in q.options %}
+                <li class="p-3 rounded-lg border-2 
+                    {% if option == q.answer %}
+                        border-success-green bg-green-50 text-success-green
+                    {% elif option == q.user_answer %}
+                        border-error-red bg-red-50 text-error-red
+                    {% else %}
+                        border-gray-200 bg-gray-50 text-medium-gray
+                    {% endif %}
+                ">
+                    <div class="flex items-center">
+                        {% if option == q.answer %}
+                            <span class="mr-2">✅</span>
+                        {% elif option == q.user_answer %}
+                            <span class="mr-2">❌</span>
+                        {% else %}
+                            <span class="mr-2">⚪</span>
+                        {% endif %}
+                        {{ option }}
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+
+            <!-- Feedback -->
+            <div class="mt-4 p-3 rounded-lg 
+                {% if q.answer == q.user_answer %}
+                    bg-green-50 border border-success-green
+                {% else %}
+                    bg-red-50 border border-error-red
+                {% endif %}
+            ">
+                <p class="text-sm font-medium
+                    {% if q.answer == q.user_answer %}
+                        text-success-green
+                    {% else %}
+                        text-error-red
+                    {% endif %}
+                ">
+                    {% if q.answer == q.user_answer %}
+                        ✅ Correct! Well done.
+                    {% elif q.user_answer %}
+                        ❌ Incorrect. Your answer: {{ q.user_answer }}
+                    {% else %}
+                        ⚠️ This question was left unanswered.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="bg-white rounded-xl p-8 card-shadow text-center">
+            <p class="text-medium-gray">No questions found for this quiz.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Back Button -->
+    <div class="mt-8 text-center">
+        <a href="{% url 'quiz_history' %}" class="btn-secondary text-dark-gray px-6 py-3 rounded-lg font-semibold inline-block">
+            ← Back to Quiz History
+        </a>
+    </div>
+
+</div>
+{% endblock %}

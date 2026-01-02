@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto mt-10 animate-fade-in">
+    <div class="bg-white rounded-2xl p-8 mb-8 card-shadow text-center">
+        <h2 class="text-3xl font-bold mb-6 text-dark-gray">Your Profile</h2>
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <p class="text-medium-gray mb-1">Username</p>
+                <p class="font-semibold text-dark-gray">{{ user.name }}</p>
+            </div>
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <p class="text-medium-gray mb-1">Email</p>
+                <p class="font-semibold text-dark-gray">{{ user.email }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-8 card-shadow">
+        <h3 class="text-2xl font-bold mb-8 text-center text-dark-gray">Quiz Performance Analytics</h3>
+
+        <!-- Flex container for charts -->
+        <div class="flex flex-wrap justify-center gap-8">
+            <!-- Doughnut Chart -->
+            <div class="w-80 bg-gray-50 p-6 rounded-xl">
+                <h4 class="text-lg font-semibold mb-4 text-center text-dark-gray">Overall Performance</h4>
+                <canvas id="summaryChart"></canvas>
+            </div>
+
+            <!-- Line Chart -->
+            <div class="flex-1 min-w-[400px] bg-gray-50 p-6 rounded-xl">
+                <h4 class="text-lg font-semibold mb-4 text-center text-dark-gray">Progress Over Time</h4>
+                <canvas id="quizChart" style="height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const dates = JSON.parse('{{ dates|escapejs }}');
+    const scores = JSON.parse('{{ scores|escapejs }}');
+
+    // Values for doughnut chart
+    const totalCorrect = JSON.parse('{{ total_correct|escapejs }}');
+    const totalWrong = JSON.parse('{{ total_wrong|escapejs }}');
+    const totalUnanswered = JSON.parse('{{ total_unanswered|escapejs }}');
+
+    // Line chart (performance over time)
+    const ctxLine = document.getElementById('quizChart').getContext('2d');
+    new Chart(ctxLine, {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [{
+                label: 'Quiz Scores (%)',
+                data: scores,
+                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#3b82f6',
+                pointBorderColor: '#ffffff',
+                pointBorderWidth: 2,
+                pointRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#334155',
+                        font: { weight: 'bold' }
+                    }
+                }
+            },
+            scales: {
+                x: { 
+                    title: { display: true, text: 'Date', color: '#64748b', font: { weight: 'bold' } },
+                    ticks: { color: '#64748b' },
+                    grid: { color: '#e2e8f0' }
+                },
+                y: {
+                    title: { display: true, text: 'Score (%)', color: '#64748b', font: { weight: 'bold' } },
+                    min: 0, max: 100,
+                    ticks: {
+                        stepSize: 10,
+                        callback: value => value + '%',
+                        color: '#64748b'
+                    },
+                    grid: { color: '#e2e8f0' }
+                }
+            }
+        }
+    });
+
+    // Doughnut chart (summary of all attempts)
+    const ctxDoughnut = document.getElementById('summaryChart').getContext('2d');
+    new Chart(ctxDoughnut, {
+        type: 'doughnut',
+        data: {
+            labels: ['Correct', 'Wrong', 'Unanswered'],
+            datasets: [{
+                data: [totalCorrect, totalWrong, totalUnanswered],
+                backgroundColor: [
+                    '#10b981',   // success green
+                    '#ef4444',   // error red
+                    '#64748b'    // medium gray
+                ],
+                borderColor: '#ffffff',
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { 
+                    position: 'bottom',
+                    labels: {
+                        color: '#334155',
+                        font: { weight: 'bold' },
+                        padding: 20
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

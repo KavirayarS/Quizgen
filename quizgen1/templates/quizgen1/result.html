@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto animate-fade-in">
+    <div class="bg-white rounded-2xl p-8 card-shadow text-center">
+        <!-- Success Animation -->
+        <div class="mb-8">
+            <div class="w-24 h-24 bg-gradient-to-br from-success-green to-accent-blue rounded-full flex items-center justify-center mx-auto mb-6">
+                <span class="text-4xl">✅</span>
+            </div>
+            <h2 class="text-4xl font-bold text-dark-gray mb-2">Quiz Completed!</h2>
+            <p class="text-medium-gray text-lg">Congratulations on completing your quiz</p>
+        </div>
+
+        <!-- Score Display -->
+        <div class="mb-8">
+            <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                <h3 class="text-xl font-semibold text-dark-gray mb-4">Final Score</h3>
+                <div class="text-6xl font-bold mb-2">
+                    <span class="text-primary-blue">{{ score }}</span>
+                    <span class="text-medium-gray">/</span>
+                    <span class="text-dark-gray">{{ total }}</span>
+                </div>
+                <div class="text-2xl font-semibold mb-4">
+                    {% widthratio score total 100 as percentage %}
+                    <span class="{% if percentage >= 80 %}text-success-green{% elif percentage >= 60 %}text-warning-orange{% else %}text-error-red{% endif %}">
+                        {{ percentage }}%
+                    </span>
+                </div>
+                
+                <!-- Performance Message -->
+                <div class="text-medium-gray">
+                    {% widthratio score total 100 as percentage %}
+                    {% if percentage >= 90 %}
+                        🏆 Exceptional performance! You're mastering this subject!
+                    {% elif percentage >= 80 %}
+                        🌟 Great work! Your knowledge is impressive!
+                    {% elif percentage >= 70 %}
+                        👍 Well done! You're making solid progress!
+                    {% elif percentage >= 60 %}
+                        📚 Good effort! Keep studying to improve further!
+                    {% else %}
+                        💪 Every step counts! Keep learning and growing!
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="space-y-4">
+            <a href="{% url 'take_quiz' %}" class="btn-primary w-full text-white py-4 rounded-lg font-bold text-lg inline-block">
+                🚀 Take Another Quiz
+            </a>
+            <a href="{% url 'dashboard' %}" class="btn-secondary w-full text-dark-gray py-3 rounded-lg font-semibold inline-block">
+                🏠 Return to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Motivational Quote -->
+    <div class="mt-8 bg-white rounded-xl p-6 card-shadow text-center">
+        <p class="text-medium-gray italic text-lg mb-2">"The beautiful thing about learning is that no one can take it away from you."</p>
+        <p class="text-primary-blue font-semibold">- B.B. King</p>
+    </div>
+</div>
+{% endblock %}

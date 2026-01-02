@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-6xl mx-auto animate-fade-in">
+    <!-- Header -->
+    <div class="bg-white rounded-2xl p-8 mb-8 card-shadow">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold text-dark-gray mb-2">Your Quiz History</h2>
+            <p class="text-medium-gray">Track your learning progress and achievements</p>
+        </div>
+    </div>
+
+    <!-- Quiz History Table -->
+    <div class="bg-white rounded-2xl card-shadow overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-dark-gray font-semibold border-b border-gray-200">📅 Date</th>
+                        <th class="px-6 py-4 text-left text-dark-gray font-semibold border-b border-gray-200">📚 Category</th>
+                        <th class="px-6 py-4 text-left text-dark-gray font-semibold border-b border-gray-200">🎯 Subcategory</th>
+                        <th class="px-6 py-4 text-center text-dark-gray font-semibold border-b border-gray-200">❓ Questions</th>
+                        <th class="px-6 py-4 text-center text-dark-gray font-semibold border-b border-gray-200">📊 Score</th>
+                        <th class="px-6 py-4 text-center text-dark-gray font-semibold border-b border-gray-200">👁️ Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attempt in attempts %}
+                    <tr class="hover:bg-gray-50 transition-colors duration-300 border-b border-gray-100">
+                        <td class="px-6 py-4 text-medium-gray">
+                            {{ attempt.created_at|date:"M d, Y" }}<br>
+                            <span class="text-sm text-gray-400">{{ attempt.created_at|date:"H:i" }}</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-primary-blue border border-blue-200">
+                                {{ attempt.category }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-700 border border-purple-200">
+                                {{ attempt.subcategory }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="text-dark-gray font-semibold text-lg">{{ attempt.num_questions }}</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <div class="flex flex-col items-center">
+                                <span class="text-2xl font-bold text-success-green">{{ attempt.score }}</span>
+                                <div class="text-sm text-medium-gray">
+                                    {% widthratio attempt.score attempt.num_questions 100 as percentage %}
+                                    <span class="{% if percentage >= 80 %}text-success-green{% elif percentage >= 60 %}text-warning-orange{% else %}text-error-red{% endif %} font-semibold">
+                                        {{ percentage }}%
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <a href="{% url 'result_analysis' attempt.id %}" 
+                               class="btn-primary text-white px-4 py-2 rounded-lg font-semibold inline-block">
+                               View Details
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-12 text-center">
+                            <div class="text-medium-gray">
+                                <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                    </svg>
+                                </div>
+                                <p class="text-lg mb-2 text-dark-gray font-semibold">No quiz attempts yet</p>
+                                <p class="text-sm mb-4">Start your learning journey by taking your first quiz!</p>
+                                <a href="{% url 'take_quiz' %}" class="btn-primary text-white px-6 py-3 rounded-lg font-semibold inline-block">
+                                    Take Your First Quiz
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Stats Summary -->
+    {% if attempts %}
+    <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="bg-white rounded-xl p-6 card-shadow text-center">
+            <div class="text-3xl font-bold text-primary-blue mb-2">{{ attempts|length }}</div>
+            <div class="text-medium-gray font-medium">Total Quizzes Completed</div>
+        </div>
+        <div class="bg-white rounded-xl p-6 card-shadow text-center">
+            <div class="text-3xl font-bold text-success-green mb-2">{{ total_questions_answered }}</div>
+            <div class="text-medium-gray font-medium">Questions Answered</div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
